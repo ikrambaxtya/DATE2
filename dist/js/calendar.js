@@ -19,18 +19,18 @@ const CalendarEngine = (function () {
     const shortKurdishDays = ['ی', 'د', 'س', 'چ', 'پ', 'هـ', 'ش'];
 
     const kurdishMonths = [
-        { name: 'نەورۆز', monthNum: 1, season: 'وەرزی بەهار', icon: 'fa-seedling', daysCount: 31 },
+        { name: 'خاکەلێوە', monthNum: 1, season: 'وەرزی بەهار', icon: 'fa-seedling', daysCount: 31 },
         { name: 'گوڵان', monthNum: 2, season: 'وەرزی بەهار', icon: 'fa-seedling', daysCount: 31 },
         { name: 'جۆزەردان', monthNum: 3, season: 'وەرزی بەهار', icon: 'fa-sun', daysCount: 31 },
-        { name: 'پوشپەڕ', monthNum: 4, season: 'وەرزی هاوین', icon: 'fa-sun', daysCount: 31 },
+        { name: 'پووشپەڕ', monthNum: 4, season: 'وەرزی هاوین', icon: 'fa-sun', daysCount: 31 },
         { name: 'گەلاوێژ', monthNum: 5, season: 'وەرزی هاوین', icon: 'fa-sun', daysCount: 31 },
         { name: 'خەرمانان', monthNum: 6, season: 'وەرزی هاوین', icon: 'fa-leaf', daysCount: 31 },
         { name: 'ڕەزبەر', monthNum: 7, season: 'وەرزی پایز', icon: 'fa-wind', daysCount: 30 },
         { name: 'گەڵاڕێزان', monthNum: 8, season: 'وەرزی پایز', icon: 'fa-leaf', daysCount: 30 },
-        { name: 'بەرفانبار', monthNum: 9, season: 'وەرزی پایز', icon: 'fa-cloud-rain', daysCount: 30 },
-        { name: 'ڕێبەندان', monthNum: 10, season: 'وەرزی زستان', icon: 'fa-snowflake', daysCount: 30 },
-        { name: 'ڕەشەمە', monthNum: 11, season: 'وەرزی زستان', icon: 'fa-snowflake', daysCount: 30 },
-        { name: 'خاکەلێوە', monthNum: 12, season: 'وەرزی زستان', icon: 'fa-cloud-sun', daysCount: 29 }
+        { name: 'سەرماوەز', monthNum: 9, season: 'وەرزی پایز', icon: 'fa-cloud-rain', daysCount: 30 },
+        { name: 'بەفرانبار', monthNum: 10, season: 'وەرزی زستان', icon: 'fa-snowflake', daysCount: 30 },
+        { name: 'ڕێبەندان', monthNum: 11, season: 'وەرزی زستان', icon: 'fa-snowflake', daysCount: 30 },
+        { name: 'ڕەشەمە', monthNum: 12, season: 'وەرزی زستان', icon: 'fa-cloud-sun', daysCount: 29 }
     ];
 
     const hijriMonthsArabic = [
