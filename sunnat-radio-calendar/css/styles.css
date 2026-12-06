@@ -352,6 +352,46 @@ body {
     text-decoration: none;
 }
 
+/* Snowfall Canvas & Toggle Control */
+.snowfall-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.snow-toggle-btn {
+    border-color: rgba(148, 163, 184, 0.45);
+    background: #ffffff;
+    color: var(--text-secondary);
+}
+
+.snow-toggle-btn.active {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+    color: #0369a1;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.14);
+}
+
+.snow-toggle-btn:hover {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border-color: #38bdf8;
+    color: #0c4a6e;
+}
+
+.snow-toggle-btn.active .snow-btn-icon {
+    color: #0284c7;
+    animation: snowSpinSlow 10s linear infinite;
+}
+
+@keyframes snowSpinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
 .main-website-btn:hover {
     background: linear-gradient(135deg, #ccfbf1 0%, #99f6e4 100%);
     border-color: var(--accent-teal);

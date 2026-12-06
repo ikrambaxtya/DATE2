@@ -79,6 +79,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const toastMessage = document.getElementById('toast-message');
 
     const audioToggleBtn = document.getElementById('audio-toggle-btn');
+    const snowToggleBtn = document.getElementById('snow-toggle-btn');
+    const snowToggleText = document.getElementById('snow-toggle-text');
     const livePlayerBar = document.getElementById('live-player-bar');
     const radioAudioElement = document.getElementById('radio-audio-element');
     const playPauseStreamBtn = document.getElementById('play-pause-stream-btn');
@@ -602,8 +604,36 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // Initialize Preferences, Meta tags & Real-time Clock
+    /**
+     * Snowfall Toggle Control (Pause / Resume)
+     */
+    function updateSnowButtonUI(isActive) {
+        if (!snowToggleBtn) return;
+        if (isActive) {
+            snowToggleBtn.classList.add('active');
+            snowToggleBtn.setAttribute('aria-pressed', 'true');
+            if (snowToggleText) snowToggleText.textContent = 'ڕاگرتنی بەفر';
+        } else {
+            snowToggleBtn.classList.remove('active');
+            snowToggleBtn.setAttribute('aria-pressed', 'false');
+            if (snowToggleText) snowToggleText.textContent = 'بەفر بارین';
+        }
+    }
+
+    if (snowToggleBtn && typeof SnowfallEngine !== 'undefined') {
+        snowToggleBtn.addEventListener('click', function () {
+            const nowActive = SnowfallEngine.toggle();
+            updateSnowButtonUI(nowActive);
+            showToast(nowActive ? 'بەفر بارین دەستی پێکردەوە ❄️' : 'بەفر بارین ڕاگیرا');
+        });
+    }
+
+    // Initialize Preferences, Meta tags, Snowfall & Real-time Clock
     ensureAbsoluteMetaTags();
     loadSavedPreferences();
+    if (typeof SnowfallEngine !== 'undefined') {
+        const snowStarted = SnowfallEngine.init('snowfall-canvas');
+        updateSnowButtonUI(snowStarted);
+    }
     ClockEngine.start(updateClockUI);
 });
